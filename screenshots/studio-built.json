@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8081/app",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Splat Search",
+      "hasCanvas": true,
+      "bodyTextLen": 1637,
+      "bodyTextHash": "2197a7758fcdf4918cbff0ca82abe5bc88d7eaf86eb2efc59afd5c0205583414",
+      "bodyTextPrefix": "SplatSearch Search the 3D world like you search the web Search S",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/studio-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Splat Search",
+      "hasCanvas": true,
+      "bodyTextLen": 1554,
+      "bodyTextHash": "117e160eaf9d790616754181950a4a036e6119494aebc35518a3dbc805ffaa08",
+      "bodyTextPrefix": "SplatSearch Search Studio Live Camera Search SPLAT SEARCH Drop a",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/studio-built-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/studio-built.json"
+}

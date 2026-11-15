@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/app",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Splat Search",
+      "hasCanvas": true,
+      "bodyTextLen": 1637,
+      "bodyTextHash": "cc8fe33d1900a34b937d00791d1cbd4699cc2e725b654b32806320c6400fee94",
+      "bodyTextPrefix": "SplatSearch Search the 3D world like you search the web Search S",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/studio-mobile-check.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Splat Search",
+      "hasCanvas": true,
+      "bodyTextLen": 1554,
+      "bodyTextHash": "aa39c6dd1e40669914f8842f051f5a3f1b6bdc818d8eb25582201b00f33d581d",
+      "bodyTextPrefix": "SplatSearch Search Studio Live LIBRARY Replica room RGB-D Living",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/studio-mobile-check-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/studio-mobile-check.json"
+}

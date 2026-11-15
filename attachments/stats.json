@@ -1,0 +1,1147 @@
+{
+  "title": "SplatSearch scene statistics",
+  "note": "Every number is taken from files on disk. Fields that were not found are listed under each scene's 'missing' array and must not be invented in the UI. For user captures, capture.* comes from labels.json. For the four example scenes, splat/label counts come from labels.json; source image counts come from the pretrained model's cameras.json (and match the Mip-NeRF 360 image lists); training iteration 30000 is from the labels.json source string (kitchen, counter, bonsai) or from models_list.json path room/point_cloud/iteration_30000/ (living room, where the source string omits the iteration). No PSNR or train-time was found for the example scenes.",
+  "scenes": [
+    {
+      "id": "table-semantic",
+      "name": "My Table",
+      "badge": "My scene",
+      "kind": "user_capture",
+      "source": "User capture (video, 150/150 frames placed by COLMAP); gsplat MCMC 3DGS (12000 steps); labels: Grounding-DINO-tiny + SAM ViT-B on 60 posed views, visibility-aware vote + kNN smoothing",
+      "capture": {
+        "kind": "video",
+        "framesExtracted": 150,
+        "framesRegistered": 150,
+        "trainingSteps": 12000,
+        "trainSeconds": 1572,
+        "psnr": 29.69,
+        "stoppedEarly": false,
+        "labelViews": 60,
+        "userNamedObjects": true,
+        "quality": "standard",
+        "gpu": "Colab T4",
+        "gpuNote": "stated in scene blurb and source; trained on a free Colab T4"
+      },
+      "files": {
+        "appSplatCount": 250000,
+        "appBytes": 8000000,
+        "hqSplatCount": 366117,
+        "hqBytes": 11715744
+      },
+      "labels": {
+        "totalDefined": 10,
+        "withSplatsHQ": 9,
+        "empty": [
+          "watch"
+        ],
+        "objectLabelsWithSplats": [
+          "bottle",
+          "remote control",
+          "earphones",
+          "notebook",
+          "keys",
+          "table"
+        ],
+        "objectLabelCount": 6,
+        "perLabel": {
+          "other": {
+            "countApp": 41820,
+            "countHQ": 74481
+          },
+          "wall": {
+            "countApp": 16763,
+            "countHQ": 24089
+          },
+          "ceiling": {
+            "countApp": 15,
+            "countHQ": 44
+          },
+          "bottle": {
+            "countApp": 9005,
+            "countHQ": 15562
+          },
+          "remote control": {
+            "countApp": 8434,
+            "countHQ": 12607
+          },
+          "earphones": {
+            "countApp": 7685,
+            "countHQ": 12525
+          },
+          "notebook": {
+            "countApp": 6220,
+            "countHQ": 13284
+          },
+          "watch": {
+            "countApp": 0,
+            "countHQ": 0
+          },
+          "keys": {
+            "countApp": 744,
+            "countHQ": 1485
+          },
+          "table": {
+            "countApp": 159314,
+            "countHQ": 212040
+          }
+        },
+        "sumCountApp": 250000,
+        "sumCountHQ": 366117
+      },
+      "chips": [
+        "table",
+        "bottle",
+        "remote control",
+        "earphones",
+        "notebook",
+        "keys"
+      ],
+      "weakOrEmptyLabels": [
+        "ceiling",
+        "watch"
+      ],
+      "missing": [],
+      "sources": {
+        "labelsJson": "/workspace/captures/table_scene/table_clean/table.labels.json"
+      }
+    },
+    {
+      "id": "desk-semantic",
+      "name": "My Desk",
+      "badge": "My Desk",
+      "kind": "user_capture",
+      "source": "User capture (video, 118/150 frames placed by COLMAP); gsplat MCMC 3DGS (12000 steps); labels: Grounding-DINO-tiny + SAM ViT-B on 60 posed views, visibility-aware vote + kNN smoothing",
+      "capture": {
+        "kind": "video",
+        "framesExtracted": 150,
+        "framesRegistered": 118,
+        "trainingSteps": 12000,
+        "trainSeconds": 999,
+        "psnr": 31.82,
+        "stoppedEarly": false,
+        "labelViews": 60,
+        "userNamedObjects": false,
+        "quality": "standard",
+        "gpu": "Colab T4",
+        "gpuNote": "stated in scene blurb; trained on a Colab T4"
+      },
+      "files": {
+        "appSplatCount": 250000,
+        "appBytes": 8000000,
+        "hqSplatCount": 353436,
+        "hqBytes": 11309952
+      },
+      "labels": {
+        "totalDefined": 17,
+        "withSplatsHQ": 15,
+        "empty": [
+          "floor",
+          "ground"
+        ],
+        "objectLabelsWithSplats": [
+          "laptop",
+          "notebook",
+          "keyboard",
+          "computer mouse",
+          "cushion",
+          "curtain",
+          "headphones",
+          "tool",
+          "remote control",
+          "desk",
+          "game controller",
+          "shoe"
+        ],
+        "objectLabelCount": 12,
+        "perLabel": {
+          "other": {
+            "countApp": 64718,
+            "countHQ": 90755
+          },
+          "floor": {
+            "countApp": 0,
+            "countHQ": 0
+          },
+          "wall": {
+            "countApp": 6261,
+            "countHQ": 9291
+          },
+          "ceiling": {
+            "countApp": 385,
+            "countHQ": 662
+          },
+          "ground": {
+            "countApp": 0,
+            "countHQ": 0
+          },
+          "laptop": {
+            "countApp": 10775,
+            "countHQ": 17316
+          },
+          "notebook": {
+            "countApp": 11447,
+            "countHQ": 17045
+          },
+          "keyboard": {
+            "countApp": 10070,
+            "countHQ": 13282
+          },
+          "computer mouse": {
+            "countApp": 785,
+            "countHQ": 949
+          },
+          "cushion": {
+            "countApp": 20832,
+            "countHQ": 25917
+          },
+          "curtain": {
+            "countApp": 23361,
+            "countHQ": 47083
+          },
+          "headphones": {
+            "countApp": 2876,
+            "countHQ": 3947
+          },
+          "tool": {
+            "countApp": 302,
+            "countHQ": 422
+          },
+          "remote control": {
+            "countApp": 1054,
+            "countHQ": 1523
+          },
+          "desk": {
+            "countApp": 95570,
+            "countHQ": 123034
+          },
+          "game controller": {
+            "countApp": 1123,
+            "countHQ": 1600
+          },
+          "shoe": {
+            "countApp": 441,
+            "countHQ": 610
+          }
+        },
+        "sumCountApp": 250000,
+        "sumCountHQ": 353436
+      },
+      "chips": [
+        "laptop",
+        "keyboard",
+        "notebook",
+        "desk",
+        "electronics"
+      ],
+      "weakOrEmptyLabels": [
+        "floor",
+        "ground"
+      ],
+      "notesFromJson": [
+        "userNamedObjects was false (auto-vocab). Searchable chips used in the app: laptop, keyboard, notebook, desk, electronics.",
+        "shaky labels even when countApp>=50, per json notes: tool, shoe, game controller, computer mouse, remote control."
+      ],
+      "missing": [],
+      "sources": {
+        "labelsJson": "/workspace/captures/table_scene/desk_upload/desk.labels.json"
+      }
+    },
+    {
+      "id": "living-room-semantic",
+      "name": "Living Room (semantic)",
+      "displayName": "Living Room",
+      "badge": "Semantic 3DGS",
+      "kind": "example_pretrained",
+      "source": "INRIA 3DGS pretrained Mip-NeRF 360 \"room\" (Barron et al. 2022; Kerbl et al. 2023), cleaned + pruned; labels: Grounding-DINO-tiny + SAM ViT-B on 52 views, visibility-aware vote",
+      "pretrained": {
+        "dataset": "Mip-NeRF 360",
+        "scene": "room",
+        "trainingIteration": 30000,
+        "trainingIterationEvidence": "/workspace/semantic-scenes/_src/models_list.json entry room/point_cloud/iteration_30000/",
+        "iterationListedInLabelsSource": false,
+        "sourceImages": 311,
+        "sourceImagesEvidence": "counted unique img_name in cameras.json and room/images/* in m360_list.json (both 311)",
+        "labelViews": 52,
+        "authors": "Barron et al. 2022; Kerbl et al. 2023 (INRIA 3DGS pretrained)"
+      },
+      "files": {
+        "appSplatCount": 150000,
+        "appBytes": 4800000,
+        "hqSplatCount": 780000,
+        "hqBytes": 24960000
+      },
+      "labels": {
+        "totalDefined": 24,
+        "withSplatsHQ": 23,
+        "empty": [
+          "ceiling"
+        ],
+        "objectLabelsWithSplats": [
+          "sofa",
+          "armchair",
+          "footstool",
+          "table",
+          "television",
+          "speaker",
+          "piano",
+          "stool",
+          "potted plant",
+          "bookshelf",
+          "door",
+          "window",
+          "curtain",
+          "rug",
+          "slippers",
+          "teddy bear",
+          "bowl",
+          "bottle",
+          "lamp",
+          "picture frame"
+        ],
+        "objectLabelCount": 20,
+        "perLabel": {
+          "other": {
+            "countApp": 48063,
+            "countHQ": 219222
+          },
+          "floor": {
+            "countApp": 7403,
+            "countHQ": 36904
+          },
+          "wall": {
+            "countApp": 5616,
+            "countHQ": 16791
+          },
+          "ceiling": {
+            "countApp": 0,
+            "countHQ": 0
+          },
+          "sofa": {
+            "countApp": 8558,
+            "countHQ": 120160
+          },
+          "armchair": {
+            "countApp": 5578,
+            "countHQ": 18847
+          },
+          "footstool": {
+            "countApp": 21,
+            "countHQ": 73
+          },
+          "table": {
+            "countApp": 2903,
+            "countHQ": 21120
+          },
+          "television": {
+            "countApp": 1130,
+            "countHQ": 8100
+          },
+          "speaker": {
+            "countApp": 4175,
+            "countHQ": 22380
+          },
+          "piano": {
+            "countApp": 2293,
+            "countHQ": 12740
+          },
+          "stool": {
+            "countApp": 6246,
+            "countHQ": 24596
+          },
+          "potted plant": {
+            "countApp": 1637,
+            "countHQ": 26791
+          },
+          "bookshelf": {
+            "countApp": 13085,
+            "countHQ": 43781
+          },
+          "door": {
+            "countApp": 4291,
+            "countHQ": 11022
+          },
+          "window": {
+            "countApp": 3605,
+            "countHQ": 13127
+          },
+          "curtain": {
+            "countApp": 16623,
+            "countHQ": 55303
+          },
+          "rug": {
+            "countApp": 11176,
+            "countHQ": 75991
+          },
+          "slippers": {
+            "countApp": 798,
+            "countHQ": 7549
+          },
+          "teddy bear": {
+            "countApp": 1858,
+            "countHQ": 8431
+          },
+          "bowl": {
+            "countApp": 178,
+            "countHQ": 2786
+          },
+          "bottle": {
+            "countApp": 188,
+            "countHQ": 5600
+          },
+          "lamp": {
+            "countApp": 3,
+            "countHQ": 28
+          },
+          "picture frame": {
+            "countApp": 4572,
+            "countHQ": 28658
+          }
+        },
+        "sumCountApp": 150000,
+        "sumCountHQ": 780000
+      },
+      "chips": [
+        "sofa",
+        "something to sit on",
+        "piano",
+        "teddy bear on the chair",
+        "bowl on the table",
+        "tv or speaker"
+      ],
+      "weakOrEmptyLabels": [
+        "ceiling",
+        "footstool",
+        "lamp"
+      ],
+      "missing": [
+        "psnr",
+        "trainSeconds",
+        "quality (standard/high \u2014 these are pretrained INRIA models, not Colab jobs)",
+        "userNamedObjects",
+        "stoppedEarly",
+        "framesRegistered (vs source image count; no COLMAP registration count found)"
+      ],
+      "sources": {
+        "labelsJson": "/workspace/semantic-scenes-hq/living-room/room.labels.json",
+        "camerasJson": "/workspace/mip360/models/room/cameras.json"
+      }
+    },
+    {
+      "id": "lego-kitchen-semantic",
+      "name": "Lego Bulldozer Table (semantic)",
+      "displayName": "Lego Bulldozer Table",
+      "badge": "Semantic 3DGS",
+      "kind": "example_pretrained",
+      "source": "INRIA 3DGS pretrained Mip-NeRF 360 \"kitchen\" (iteration 30000; Barron et al. 2022; Kerbl et al. 2023), cropped + floater-pruned, view-dependent colour baked from SH deg 3 over training views; labels: Grounding-DINO-tiny + SAM ViT-B on 70 posed views, visibility-aware vote + kNN smoothing",
+      "pretrained": {
+        "dataset": "Mip-NeRF 360",
+        "scene": "kitchen",
+        "trainingIteration": 30000,
+        "trainingIterationEvidence": "labels.json source string (iteration 30000) and models_list.json kitchen/point_cloud/iteration_30000/",
+        "iterationListedInLabelsSource": true,
+        "sourceImages": 279,
+        "sourceImagesEvidence": "counted unique img_name in cameras.json and kitchen/images/* in m360_list.json (both 279)",
+        "labelViews": 70,
+        "authors": "Barron et al. 2022; Kerbl et al. 2023 (INRIA 3DGS pretrained)"
+      },
+      "files": {
+        "appSplatCount": 250000,
+        "appBytes": 8000000,
+        "hqSplatCount": 780000,
+        "hqBytes": 24960000
+      },
+      "labels": {
+        "totalDefined": 15,
+        "withSplatsHQ": 13,
+        "empty": [
+          "floor",
+          "garden furniture"
+        ],
+        "objectLabelsWithSplats": [
+          "table",
+          "chair",
+          "window",
+          "door",
+          "shelf",
+          "potted plant",
+          "placemat",
+          "lego bulldozer",
+          "oven gloves",
+          "bowl",
+          "bottle"
+        ],
+        "objectLabelCount": 11,
+        "perLabel": {
+          "other": {
+            "countApp": 60153,
+            "countHQ": 89445
+          },
+          "floor": {
+            "countApp": 0,
+            "countHQ": 0
+          },
+          "wall": {
+            "countApp": 7958,
+            "countHQ": 11904
+          },
+          "table": {
+            "countApp": 24945,
+            "countHQ": 55061
+          },
+          "chair": {
+            "countApp": 19985,
+            "countHQ": 28772
+          },
+          "window": {
+            "countApp": 210,
+            "countHQ": 497
+          },
+          "door": {
+            "countApp": 1082,
+            "countHQ": 1737
+          },
+          "shelf": {
+            "countApp": 8874,
+            "countHQ": 12270
+          },
+          "potted plant": {
+            "countApp": 7513,
+            "countHQ": 12766
+          },
+          "placemat": {
+            "countApp": 77105,
+            "countHQ": 466202
+          },
+          "lego bulldozer": {
+            "countApp": 21660,
+            "countHQ": 68620
+          },
+          "oven gloves": {
+            "countApp": 10556,
+            "countHQ": 18688
+          },
+          "bowl": {
+            "countApp": 4089,
+            "countHQ": 6020
+          },
+          "bottle": {
+            "countApp": 5870,
+            "countHQ": 8018
+          },
+          "garden furniture": {
+            "countApp": 0,
+            "countHQ": 0
+          }
+        },
+        "sumCountApp": 250000,
+        "sumCountHQ": 780000
+      },
+      "chips": [
+        "lego bulldozer",
+        "oven gloves",
+        "placemat",
+        "chair",
+        "potted plant",
+        "something to sit on"
+      ],
+      "weakOrEmptyLabels": [
+        "floor",
+        "garden furniture"
+      ],
+      "missing": [
+        "psnr",
+        "trainSeconds",
+        "quality (standard/high \u2014 these are pretrained INRIA models, not Colab jobs)",
+        "userNamedObjects",
+        "stoppedEarly",
+        "framesRegistered (vs source image count; no COLMAP registration count found)"
+      ],
+      "sources": {
+        "labelsJson": "/workspace/semantic-scenes-hq/lego-kitchen/lego-kitchen.labels.json",
+        "camerasJson": "/workspace/semantic-scenes/_src/models/kitchen/cameras.json"
+      }
+    },
+    {
+      "id": "kitchen-counter-semantic",
+      "name": "Kitchen Counter (semantic)",
+      "displayName": "Kitchen Counter",
+      "badge": "Semantic 3DGS",
+      "kind": "example_pretrained",
+      "source": "INRIA 3DGS pretrained Mip-NeRF 360 \"counter\" (iteration 30000; Barron et al. 2022; Kerbl et al. 2023), cropped + floater-pruned, view-dependent colour baked from SH deg 3 over training views; labels: Grounding-DINO-tiny + SAM ViT-B on 60 posed views, visibility-aware vote + kNN smoothing",
+      "pretrained": {
+        "dataset": "Mip-NeRF 360",
+        "scene": "counter",
+        "trainingIteration": 30000,
+        "trainingIterationEvidence": "labels.json source string (iteration 30000) and models_list.json counter/point_cloud/iteration_30000/",
+        "iterationListedInLabelsSource": true,
+        "sourceImages": 240,
+        "sourceImagesEvidence": "counted unique img_name in cameras.json and counter/images/* in m360_list.json (both 240)",
+        "labelViews": 60,
+        "authors": "Barron et al. 2022; Kerbl et al. 2023 (INRIA 3DGS pretrained)"
+      },
+      "files": {
+        "appSplatCount": 250000,
+        "appBytes": 8000000,
+        "hqSplatCount": 780000,
+        "hqBytes": 24960000
+      },
+      "labels": {
+        "totalDefined": 24,
+        "withSplatsHQ": 23,
+        "empty": [
+          "pasta"
+        ],
+        "objectLabelsWithSplats": [
+          "cabinet",
+          "stove",
+          "window",
+          "potted plant",
+          "water jug",
+          "steel bowl",
+          "fruit bowl",
+          "baking tray",
+          "cutting board",
+          "egg carton",
+          "oven gloves",
+          "rolling pin",
+          "bread",
+          "onion",
+          "orange",
+          "candle",
+          "jar",
+          "tin can",
+          "apple"
+        ],
+        "objectLabelCount": 19,
+        "perLabel": {
+          "other": {
+            "countApp": 148820,
+            "countHQ": 346734
+          },
+          "floor": {
+            "countApp": 392,
+            "countHQ": 578
+          },
+          "wall": {
+            "countApp": 2542,
+            "countHQ": 4174
+          },
+          "countertop": {
+            "countApp": 16647,
+            "countHQ": 96635
+          },
+          "cabinet": {
+            "countApp": 11300,
+            "countHQ": 20449
+          },
+          "stove": {
+            "countApp": 5492,
+            "countHQ": 11667
+          },
+          "window": {
+            "countApp": 6992,
+            "countHQ": 15888
+          },
+          "potted plant": {
+            "countApp": 4286,
+            "countHQ": 40591
+          },
+          "water jug": {
+            "countApp": 2577,
+            "countHQ": 11128
+          },
+          "steel bowl": {
+            "countApp": 3867,
+            "countHQ": 24043
+          },
+          "fruit bowl": {
+            "countApp": 1172,
+            "countHQ": 4725
+          },
+          "baking tray": {
+            "countApp": 14466,
+            "countHQ": 70379
+          },
+          "cutting board": {
+            "countApp": 2196,
+            "countHQ": 6917
+          },
+          "egg carton": {
+            "countApp": 5061,
+            "countHQ": 28746
+          },
+          "oven gloves": {
+            "countApp": 7491,
+            "countHQ": 23969
+          },
+          "rolling pin": {
+            "countApp": 2314,
+            "countHQ": 6937
+          },
+          "bread": {
+            "countApp": 3146,
+            "countHQ": 20348
+          },
+          "pasta": {
+            "countApp": 0,
+            "countHQ": 0
+          },
+          "onion": {
+            "countApp": 942,
+            "countHQ": 3127
+          },
+          "orange": {
+            "countApp": 2015,
+            "countHQ": 5200
+          },
+          "candle": {
+            "countApp": 1958,
+            "countHQ": 3947
+          },
+          "jar": {
+            "countApp": 2774,
+            "countHQ": 16541
+          },
+          "tin can": {
+            "countApp": 3035,
+            "countHQ": 16438
+          },
+          "apple": {
+            "countApp": 515,
+            "countHQ": 839
+          }
+        },
+        "sumCountApp": 250000,
+        "sumCountHQ": 780000
+      },
+      "chips": [
+        "egg carton",
+        "oven gloves",
+        "bread",
+        "steel bowl",
+        "potted plant",
+        "something to bake with"
+      ],
+      "weakOrEmptyLabels": [
+        "pasta"
+      ],
+      "missing": [
+        "psnr",
+        "trainSeconds",
+        "quality (standard/high \u2014 these are pretrained INRIA models, not Colab jobs)",
+        "userNamedObjects",
+        "stoppedEarly",
+        "framesRegistered (vs source image count; no COLMAP registration count found)"
+      ],
+      "sources": {
+        "labelsJson": "/workspace/semantic-scenes-hq/kitchen-counter/kitchen-counter.labels.json",
+        "camerasJson": "/workspace/semantic-scenes/_src/models/counter/cameras.json"
+      }
+    },
+    {
+      "id": "bonsai-room-semantic",
+      "name": "Bonsai Studio (semantic)",
+      "displayName": "Bonsai Studio",
+      "badge": "Semantic 3DGS",
+      "kind": "example_pretrained",
+      "source": "INRIA 3DGS pretrained Mip-NeRF 360 \"bonsai\" (iteration 30000; Barron et al. 2022; Kerbl et al. 2023), cropped + floater-pruned, view-dependent colour baked from SH deg 3 over training views; labels: Grounding-DINO-tiny + SAM ViT-B on 73 posed views, visibility-aware vote + kNN smoothing",
+      "pretrained": {
+        "dataset": "Mip-NeRF 360",
+        "scene": "bonsai",
+        "trainingIteration": 30000,
+        "trainingIterationEvidence": "labels.json source string (iteration 30000) and models_list.json bonsai/point_cloud/iteration_30000/",
+        "iterationListedInLabelsSource": true,
+        "sourceImages": 292,
+        "sourceImagesEvidence": "counted unique img_name in cameras.json and bonsai/images/* in m360_list.json (both 292)",
+        "labelViews": 73,
+        "authors": "Barron et al. 2022; Kerbl et al. 2023 (INRIA 3DGS pretrained)"
+      },
+      "files": {
+        "appSplatCount": 250000,
+        "appBytes": 8000000,
+        "hqSplatCount": 780000,
+        "hqBytes": 24960000
+      },
+      "labels": {
+        "totalDefined": 21,
+        "withSplatsHQ": 19,
+        "empty": [
+          "table",
+          "keyboard stand"
+        ],
+        "objectLabelsWithSplats": [
+          "rug",
+          "door",
+          "window",
+          "radiator",
+          "desk",
+          "office chair",
+          "bicycle",
+          "piano keyboard",
+          "storage box",
+          "cardboard box",
+          "bonsai tree",
+          "bonsai stand",
+          "plush toy",
+          "monitor",
+          "books",
+          "bag"
+        ],
+        "objectLabelCount": 16,
+        "perLabel": {
+          "other": {
+            "countApp": 92469,
+            "countHQ": 375416
+          },
+          "floor": {
+            "countApp": 6552,
+            "countHQ": 11836
+          },
+          "wall": {
+            "countApp": 7973,
+            "countHQ": 18726
+          },
+          "rug": {
+            "countApp": 69532,
+            "countHQ": 162147
+          },
+          "door": {
+            "countApp": 3241,
+            "countHQ": 8407
+          },
+          "window": {
+            "countApp": 555,
+            "countHQ": 2746
+          },
+          "radiator": {
+            "countApp": 503,
+            "countHQ": 1784
+          },
+          "desk": {
+            "countApp": 2241,
+            "countHQ": 7061
+          },
+          "table": {
+            "countApp": 0,
+            "countHQ": 0
+          },
+          "office chair": {
+            "countApp": 4137,
+            "countHQ": 17458
+          },
+          "bicycle": {
+            "countApp": 7476,
+            "countHQ": 31639
+          },
+          "piano keyboard": {
+            "countApp": 8123,
+            "countHQ": 16703
+          },
+          "storage box": {
+            "countApp": 4541,
+            "countHQ": 11119
+          },
+          "cardboard box": {
+            "countApp": 522,
+            "countHQ": 1504
+          },
+          "bonsai tree": {
+            "countApp": 30571,
+            "countHQ": 64334
+          },
+          "bonsai stand": {
+            "countApp": 1573,
+            "countHQ": 21019
+          },
+          "plush toy": {
+            "countApp": 3278,
+            "countHQ": 4883
+          },
+          "monitor": {
+            "countApp": 1003,
+            "countHQ": 2825
+          },
+          "keyboard stand": {
+            "countApp": 0,
+            "countHQ": 0
+          },
+          "books": {
+            "countApp": 3914,
+            "countHQ": 13865
+          },
+          "bag": {
+            "countApp": 1796,
+            "countHQ": 6528
+          }
+        },
+        "sumCountApp": 250000,
+        "sumCountHQ": 780000
+      },
+      "chips": [
+        "bonsai tree",
+        "piano keyboard",
+        "bicycle",
+        "office chair",
+        "plush toy",
+        "something to sit on"
+      ],
+      "weakOrEmptyLabels": [
+        "table",
+        "keyboard stand"
+      ],
+      "missing": [
+        "psnr",
+        "trainSeconds",
+        "quality (standard/high \u2014 these are pretrained INRIA models, not Colab jobs)",
+        "userNamedObjects",
+        "stoppedEarly",
+        "framesRegistered (vs source image count; no COLMAP registration count found)"
+      ],
+      "sources": {
+        "labelsJson": "/workspace/semantic-scenes-hq/bonsai-room/bonsai-room.labels.json",
+        "camerasJson": "/workspace/semantic-scenes/_src/models/bonsai/cameras.json"
+      }
+    }
+  ],
+  "forLandingPage": {
+    "note": "Use only these fields on the Results cards. Do not invent PSNR, train time, or quality for the four example scenes. Train times for My Table and My Desk are conversions of capture.trainSeconds from labels.json (1572 s and 999 s).",
+    "cards": [
+      {
+        "name": "My Table",
+        "kind": "Your phone capture",
+        "fields": [
+          {
+            "label": "Source",
+            "value": "Phone video, 150 of 150 frames placed by COLMAP"
+          },
+          {
+            "label": "Training",
+            "value": "gsplat MCMC, 12,000 steps, Standard quality, Colab T4"
+          },
+          {
+            "label": "Train time",
+            "value": "26 min 12 s (1,572 s)"
+          },
+          {
+            "label": "PSNR",
+            "value": "29.69"
+          },
+          {
+            "label": "Gaussians",
+            "value": "366,117 (HQ); 250,000 in the quick first paint"
+          },
+          {
+            "label": "Label views",
+            "value": "60"
+          },
+          {
+            "label": "Searchable objects",
+            "value": "table, bottle, remote control, earphones, notebook, keys"
+          },
+          {
+            "label": "Note",
+            "value": "Object names were typed for this job. The watch was not labelled (0 splats)."
+          }
+        ]
+      },
+      {
+        "name": "My Desk",
+        "kind": "Your phone capture",
+        "fields": [
+          {
+            "label": "Source",
+            "value": "Phone video, 118 of 150 frames placed by COLMAP"
+          },
+          {
+            "label": "Training",
+            "value": "gsplat MCMC, 12,000 steps, Standard quality, Colab T4"
+          },
+          {
+            "label": "Train time",
+            "value": "16 min 39 s (999 s)"
+          },
+          {
+            "label": "PSNR",
+            "value": "31.82"
+          },
+          {
+            "label": "Gaussians",
+            "value": "353,436 (HQ); 250,000 in the quick first paint"
+          },
+          {
+            "label": "Label views",
+            "value": "60"
+          },
+          {
+            "label": "Searchable objects",
+            "value": "laptop, keyboard, notebook, desk, electronics"
+          },
+          {
+            "label": "Note",
+            "value": "This job used automatic vocabulary (object names were not applied). 12 object classes received splat labels; the chips above are the ones used in the app."
+          }
+        ]
+      },
+      {
+        "name": "Living Room",
+        "kind": "Example scene (pretrained)",
+        "fields": [
+          {
+            "label": "Source",
+            "value": "Mip-NeRF 360 \u201croom\u201d (INRIA 3DGS, iteration 30,000)"
+          },
+          {
+            "label": "Source images",
+            "value": "311 (from the pretrained model\u2019s cameras.json)"
+          },
+          {
+            "label": "Training",
+            "value": "Pretrained INRIA 3DGS, iteration 30,000; labels added with Grounding-DINO + SAM"
+          },
+          {
+            "label": "Gaussians",
+            "value": "780,000 (HQ); 150,000 in the quick first paint"
+          },
+          {
+            "label": "Label views",
+            "value": "52"
+          },
+          {
+            "label": "Object labels",
+            "value": "20 classes with splats"
+          },
+          {
+            "label": "Example searches",
+            "value": "sofa, piano, teddy bear, bowl, television / speaker"
+          }
+        ],
+        "doNotShow": [
+          "PSNR",
+          "train time",
+          "Standard/High quality",
+          "frames registered \u2014 not found on disk"
+        ]
+      },
+      {
+        "name": "Lego Bulldozer Table",
+        "kind": "Example scene (pretrained)",
+        "fields": [
+          {
+            "label": "Source",
+            "value": "Mip-NeRF 360 \u201ckitchen\u201d (INRIA 3DGS, iteration 30,000)"
+          },
+          {
+            "label": "Source images",
+            "value": "279 (from the pretrained model\u2019s cameras.json)"
+          },
+          {
+            "label": "Training",
+            "value": "Pretrained INRIA 3DGS, iteration 30,000; labels added with Grounding-DINO + SAM"
+          },
+          {
+            "label": "Gaussians",
+            "value": "780,000 (HQ); 250,000 in the quick first paint"
+          },
+          {
+            "label": "Label views",
+            "value": "70"
+          },
+          {
+            "label": "Object labels",
+            "value": "11 classes with splats"
+          },
+          {
+            "label": "Example searches",
+            "value": "lego bulldozer, oven gloves, placemat, chair, potted plant"
+          }
+        ],
+        "doNotShow": [
+          "PSNR",
+          "train time",
+          "Standard/High quality",
+          "frames registered \u2014 not found on disk"
+        ]
+      },
+      {
+        "name": "Kitchen Counter",
+        "kind": "Example scene (pretrained)",
+        "fields": [
+          {
+            "label": "Source",
+            "value": "Mip-NeRF 360 \u201ccounter\u201d (INRIA 3DGS, iteration 30,000)"
+          },
+          {
+            "label": "Source images",
+            "value": "240 (from the pretrained model\u2019s cameras.json)"
+          },
+          {
+            "label": "Training",
+            "value": "Pretrained INRIA 3DGS, iteration 30,000; labels added with Grounding-DINO + SAM"
+          },
+          {
+            "label": "Gaussians",
+            "value": "780,000 (HQ); 250,000 in the quick first paint"
+          },
+          {
+            "label": "Label views",
+            "value": "60"
+          },
+          {
+            "label": "Object labels",
+            "value": "19 classes with splats"
+          },
+          {
+            "label": "Example searches",
+            "value": "egg carton, oven gloves, bread, steel bowl, potted plant"
+          }
+        ],
+        "doNotShow": [
+          "PSNR",
+          "train time",
+          "Standard/High quality",
+          "frames registered \u2014 not found on disk"
+        ]
+      },
+      {
+        "name": "Bonsai Studio",
+        "kind": "Example scene (pretrained)",
+        "fields": [
+          {
+            "label": "Source",
+            "value": "Mip-NeRF 360 \u201cbonsai\u201d (INRIA 3DGS, iteration 30,000)"
+          },
+          {
+            "label": "Source images",
+            "value": "292 (from the pretrained model\u2019s cameras.json)"
+          },
+          {
+            "label": "Training",
+            "value": "Pretrained INRIA 3DGS, iteration 30,000; labels added with Grounding-DINO + SAM"
+          },
+          {
+            "label": "Gaussians",
+            "value": "780,000 (HQ); 250,000 in the quick first paint"
+          },
+          {
+            "label": "Label views",
+            "value": "73"
+          },
+          {
+            "label": "Object labels",
+            "value": "16 classes with splats"
+          },
+          {
+            "label": "Example searches",
+            "value": "bonsai tree, piano keyboard, bicycle, office chair, plush toy"
+          }
+        ],
+        "doNotShow": [
+          "PSNR",
+          "train time",
+          "Standard/High quality",
+          "frames registered \u2014 not found on disk"
+        ]
+      }
+    ]
+  }
+}

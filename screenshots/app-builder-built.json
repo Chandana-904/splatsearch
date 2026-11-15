@@ -1,0 +1,38 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Splat Search",
+      "hasCanvas": true,
+      "bodyTextLen": 3010,
+      "bodyTextHash": "8b01326c3207fa5de28d6a300a50b3c19f2133c0aada7a25fe5cdb1253f34a4b",
+      "bodyTextPrefix": "SplatSearch Explore scenes Features How it works FAQ Open App SP",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Splat Search",
+      "hasCanvas": true,
+      "bodyTextLen": 2969,
+      "bodyTextHash": "2f439a7dc5993e04ab3b93e55c37880c1e5a05f39122773ac6a7cb0523c78a32",
+      "bodyTextPrefix": "SplatSearch Open App SPLATSEARCH Search inside 3D scenes with pl",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-built.json",
+  "divergesFromBaseline": false,
+  "baselineReasons": []
+}

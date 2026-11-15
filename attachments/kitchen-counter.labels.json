@@ -1,0 +1,1306 @@
+{
+ "id": "kitchen-counter-semantic",
+ "name": "Kitchen Counter (semantic)",
+ "badge": "Semantic 3DGS",
+ "blurb": "Real Mip-NeRF 360 'counter' capture: a granite kitchen counter crowded with baking gear, bread, eggs, fruit and a plant. Every Gaussian carries a semantic label. Search eggs, oven gloves, bread, mixing bowl or \"something to bake with\".",
+ "chips": [
+  "egg carton",
+  "oven gloves",
+  "bread",
+  "steel bowl",
+  "potted plant",
+  "something to bake with"
+ ],
+ "source": "INRIA 3DGS pretrained Mip-NeRF 360 \"counter\" (iteration 30000; Barron et al. 2022; Kerbl et al. 2023), cropped + floater-pruned, view-dependent colour baked from SH deg 3 over training views; labels: Grounding-DINO-tiny + SAM ViT-B on 60 posed views, visibility-aware vote + kNN smoothing",
+ "coordinateFrame": {
+  "up": "+y",
+  "units": "scene units (COLMAP scale, approximate)",
+  "floorY": 0.0,
+  "note": "already gravity-aligned and recentred; lowest surface at y\u22480; subject centred on the y axis; no transform needed"
+ },
+ "files": {
+  "app": {
+   "splat": "kitchen-counter_app.splat",
+   "labels": "kitchen-counter_app.labels.bin",
+   "count": 250000,
+   "bytes": 8000000
+  }
+ },
+ "splatFormat": "antimatter15 .splat, 32 B/Gaussian little-endian: float32 x,y,z | float32 sx,sy,sz (linear world scale) | uint8 r,g,b,a (a=opacity) | uint8 qw,qx,qy,qz ((v-128)/128). Order = importance (coarse->fine), so detailT=i/count.",
+ "labelFormat": "Uint8Array, one byte per Gaussian, same order as the .splat; value = labels[].id",
+ "home": {
+  "name": "View 1",
+  "eye": [
+   -5.262,
+   4.97,
+   -0.594
+  ],
+  "target": [
+   0.045,
+   1.933,
+   0.162
+  ],
+  "fovY": 0.7858
+ },
+ "views": [
+  {
+   "name": "View 1",
+   "eye": [
+    -5.262,
+    4.97,
+    -0.594
+   ],
+   "target": [
+    0.045,
+    1.933,
+    0.162
+   ],
+   "fovY": 0.7858
+  },
+  {
+   "name": "View 2",
+   "eye": [
+    0.527,
+    5.091,
+    4.736
+   ],
+   "target": [
+    -0.426,
+    2.115,
+    -0.101
+   ],
+   "fovY": 0.7858
+  },
+  {
+   "name": "View 3",
+   "eye": [
+    3.772,
+    4.508,
+    3.11
+   ],
+   "target": [
+    0.635,
+    1.089,
+    0.165
+   ],
+   "fovY": 0.7858
+  },
+  {
+   "name": "View 4",
+   "eye": [
+    0.086,
+    5.168,
+    -4.332
+   ],
+   "target": [
+    0.875,
+    2.211,
+    0.108
+   ],
+   "fovY": 0.7858
+  },
+  {
+   "name": "Overview",
+   "eye": [
+    1.316,
+    7.455,
+    3.385
+   ],
+   "target": [
+    0.0,
+    1.633,
+    0.0
+   ],
+   "fovY": 0.9
+  }
+ ],
+ "labels": [
+  {
+   "id": 0,
+   "name": "other",
+   "segColor": [
+    150,
+    150,
+    150
+   ],
+   "basis": {
+    "classes": [],
+    "material": null,
+    "color": "brown"
+   },
+   "synonyms": [],
+   "countApp": 148820,
+   "countFull": 435240,
+   "meanRgb": [
+    0.489,
+    0.435,
+    0.339
+   ],
+   "centroid": [
+    0.31,
+    1.926,
+    1.562
+   ],
+   "aabbMin": [
+    -7.151,
+    -0.129,
+    -7.328
+   ],
+   "aabbMax": [
+    7.659,
+    3.575,
+    8.116
+   ]
+  },
+  {
+   "id": 1,
+   "name": "floor",
+   "segColor": [
+    60,
+    113,
+    242
+   ],
+   "basis": {
+    "classes": [
+     [
+      "floor",
+      1
+     ]
+    ],
+    "material": null,
+    "color": "brown"
+   },
+   "synonyms": [
+    "ground",
+    "tiles",
+    "floor tiles"
+   ],
+   "countApp": 392,
+   "countFull": 721,
+   "meanRgb": [
+    0.57,
+    0.468,
+    0.278
+   ],
+   "centroid": [
+    -2.614,
+    -0.205,
+    -2.262
+   ],
+   "aabbMin": [
+    -9.439,
+    -1.473,
+    -5.271
+   ],
+   "aabbMax": [
+    5.114,
+    0.537,
+    2.486
+   ]
+  },
+  {
+   "id": 2,
+   "name": "wall",
+   "segColor": [
+    166,
+    242,
+    60
+   ],
+   "basis": {
+    "classes": [
+     [
+      "wall",
+      1
+     ]
+    ],
+    "material": null,
+    "color": "gray"
+   },
+   "synonyms": [
+    "walls"
+   ],
+   "countApp": 2542,
+   "countFull": 5369,
+   "meanRgb": [
+    0.633,
+    0.562,
+    0.435
+   ],
+   "centroid": [
+    4.709,
+    1.521,
+    -0.996
+   ],
+   "aabbMin": [
+    -7.29,
+    -0.786,
+    -7.587
+   ],
+   "aabbMax": [
+    8.166,
+    2.847,
+    3.27
+   ]
+  },
+  {
+   "id": 3,
+   "name": "countertop",
+   "segColor": [
+    242,
+    60,
+    219
+   ],
+   "basis": {
+    "classes": [
+     [
+      "table",
+      0.7
+     ],
+     [
+      "desk",
+      0.3
+     ]
+    ],
+    "material": null,
+    "color": "black"
+   },
+   "synonyms": [
+    "counter",
+    "worktop",
+    "kitchen counter",
+    "granite",
+    "work surface",
+    "kitchen island",
+    "benchtop"
+   ],
+   "countApp": 16647,
+   "countFull": 104245,
+   "meanRgb": [
+    0.25,
+    0.219,
+    0.148
+   ],
+   "centroid": [
+    0.075,
+    1.721,
+    0.225
+   ],
+   "aabbMin": [
+    -2.483,
+    -0.563,
+    -2.395
+   ],
+   "aabbMax": [
+    4.941,
+    1.807,
+    5.401
+   ]
+  },
+  {
+   "id": 4,
+   "name": "cabinet",
+   "segColor": [
+    60,
+    242,
+    211
+   ],
+   "basis": {
+    "classes": [
+     [
+      "cabinet",
+      1
+     ]
+    ],
+    "material": "wood",
+    "color": "brown"
+   },
+   "synonyms": [
+    "cabinets",
+    "cupboard",
+    "cupboards",
+    "drawer",
+    "drawers",
+    "kitchen cabinet"
+   ],
+   "countApp": 11300,
+   "countFull": 24958,
+   "meanRgb": [
+    0.536,
+    0.363,
+    0.191
+   ],
+   "centroid": [
+    -1.016,
+    0.983,
+    2.657
+   ],
+   "aabbMin": [
+    -6.731,
+    -0.93,
+    -6.967
+   ],
+   "aabbMax": [
+    7.794,
+    2.715,
+    8.876
+   ]
+  },
+  {
+   "id": 5,
+   "name": "stove",
+   "segColor": [
+    242,
+    158,
+    60
+   ],
+   "basis": {
+    "classes": [],
+    "material": "metal",
+    "color": "brown"
+   },
+   "synonyms": [
+    "oven",
+    "cooker",
+    "range",
+    "hob",
+    "stovetop",
+    "fridge"
+   ],
+   "countApp": 5492,
+   "countFull": 15681,
+   "meanRgb": [
+    0.318,
+    0.285,
+    0.218
+   ],
+   "centroid": [
+    -4.019,
+    1.883,
+    3.182
+   ],
+   "aabbMin": [
+    -5.55,
+    0.531,
+    2.608
+   ],
+   "aabbMax": [
+    -2.972,
+    1.981,
+    4.236
+   ]
+  },
+  {
+   "id": 6,
+   "name": "window",
+   "segColor": [
+    105,
+    60,
+    242
+   ],
+   "basis": {
+    "classes": [
+     [
+      "window",
+      1
+     ]
+    ],
+    "material": "glass",
+    "color": "gray"
+   },
+   "synonyms": [
+    "windows"
+   ],
+   "countApp": 6992,
+   "countFull": 21488,
+   "meanRgb": [
+    0.643,
+    0.618,
+    0.557
+   ],
+   "centroid": [
+    1.248,
+    1.523,
+    -5.81
+   ],
+   "aabbMin": [
+    -9.173,
+    0.169,
+    -7.833
+   ],
+   "aabbMax": [
+    5.105,
+    2.994,
+    -2.513
+   ]
+  },
+  {
+   "id": 7,
+   "name": "potted plant",
+   "segColor": [
+    68,
+    242,
+    60
+   ],
+   "basis": {
+    "classes": [
+     [
+      "plant",
+      1
+     ],
+     [
+      "foliage",
+      0.5
+     ]
+    ],
+    "material": null,
+    "color": "black"
+   },
+   "synonyms": [
+    "plant",
+    "plants",
+    "houseplant",
+    "greenery",
+    "leaves",
+    "croton"
+   ],
+   "countApp": 4286,
+   "countFull": 53871,
+   "meanRgb": [
+    0.228,
+    0.208,
+    0.146
+   ],
+   "centroid": [
+    -0.458,
+    2.559,
+    0.285
+   ],
+   "aabbMin": [
+    -0.879,
+    1.841,
+    -0.099
+   ],
+   "aabbMax": [
+    -0.21,
+    3.305,
+    0.558
+   ]
+  },
+  {
+   "id": 8,
+   "name": "water jug",
+   "segColor": [
+    242,
+    60,
+    121
+   ],
+   "basis": {
+    "classes": [
+     [
+      "bottle",
+      0.6
+     ],
+     [
+      "vase",
+      0.3
+     ]
+    ],
+    "material": "glass",
+    "color": "black"
+   },
+   "synonyms": [
+    "jug",
+    "pitcher",
+    "water filter",
+    "brita",
+    "water pitcher",
+    "carafe"
+   ],
+   "countApp": 2577,
+   "countFull": 13627,
+   "meanRgb": [
+    0.227,
+    0.224,
+    0.214
+   ],
+   "centroid": [
+    0.068,
+    2.619,
+    1.06
+   ],
+   "aabbMin": [
+    -0.317,
+    1.786,
+    0.911
+   ],
+   "aabbMax": [
+    0.447,
+    2.705,
+    1.305
+   ]
+  },
+  {
+   "id": 9,
+   "name": "steel bowl",
+   "segColor": [
+    60,
+    174,
+    242
+   ],
+   "basis": {
+    "classes": [
+     [
+      "mug",
+      0.3
+     ]
+    ],
+    "material": "metal",
+    "color": "brown"
+   },
+   "synonyms": [
+    "mixing bowl",
+    "metal bowl",
+    "stainless bowl",
+    "bowl",
+    "silver bowl"
+   ],
+   "countApp": 3867,
+   "countFull": 30986,
+   "meanRgb": [
+    0.413,
+    0.361,
+    0.256
+   ],
+   "centroid": [
+    0.977,
+    2.13,
+    1.718
+   ],
+   "aabbMin": [
+    0.058,
+    1.745,
+    -0.466
+   ],
+   "aabbMax": [
+    1.611,
+    2.229,
+    2.381
+   ]
+  },
+  {
+   "id": 10,
+   "name": "fruit bowl",
+   "segColor": [
+    227,
+    242,
+    60
+   ],
+   "basis": {
+    "classes": [
+     [
+      "fruit",
+      0.5
+     ],
+     [
+      "vase",
+      0.3
+     ]
+    ],
+    "material": "wood",
+    "color": "brown"
+   },
+   "synonyms": [
+    "wooden bowl",
+    "bowl of fruit",
+    "fruit"
+   ],
+   "countApp": 1172,
+   "countFull": 5654,
+   "meanRgb": [
+    0.379,
+    0.23,
+    0.054
+   ],
+   "centroid": [
+    -0.683,
+    2.056,
+    1.037
+   ],
+   "aabbMin": [
+    -1.149,
+    1.843,
+    0.616
+   ],
+   "aabbMax": [
+    -0.256,
+    2.145,
+    1.498
+   ]
+  },
+  {
+   "id": 11,
+   "name": "baking tray",
+   "segColor": [
+    204,
+    60,
+    242
+   ],
+   "basis": {
+    "classes": [],
+    "material": "metal",
+    "color": "gray"
+   },
+   "synonyms": [
+    "tray",
+    "baking sheet",
+    "sheet pan",
+    "oven tray",
+    "pan",
+    "cooling rack"
+   ],
+   "countApp": 14466,
+   "countFull": 88860,
+   "meanRgb": [
+    0.66,
+    0.602,
+    0.454
+   ],
+   "centroid": [
+    0.873,
+    1.695,
+    -1.119
+   ],
+   "aabbMin": [
+    0.215,
+    1.634,
+    -1.594
+   ],
+   "aabbMax": [
+    1.418,
+    1.822,
+    -0.645
+   ]
+  },
+  {
+   "id": 12,
+   "name": "cutting board",
+   "segColor": [
+    60,
+    242,
+    151
+   ],
+   "basis": {
+    "classes": [
+     [
+      "table",
+      0.2
+     ]
+    ],
+    "material": "wood",
+    "color": "brown"
+   },
+   "synonyms": [
+    "chopping board",
+    "board",
+    "bread board"
+   ],
+   "countApp": 2196,
+   "countFull": 7352,
+   "meanRgb": [
+    0.57,
+    0.448,
+    0.244
+   ],
+   "centroid": [
+    -1.116,
+    1.798,
+    -0.608
+   ],
+   "aabbMin": [
+    -1.699,
+    1.717,
+    -1.17
+   ],
+   "aabbMax": [
+    -0.524,
+    1.863,
+    -0.023
+   ]
+  },
+  {
+   "id": 13,
+   "name": "egg carton",
+   "segColor": [
+    242,
+    98,
+    60
+   ],
+   "basis": {
+    "classes": [],
+    "material": null,
+    "color": "gray"
+   },
+   "synonyms": [
+    "eggs",
+    "egg",
+    "egg box",
+    "carton"
+   ],
+   "countApp": 5061,
+   "countFull": 40298,
+   "meanRgb": [
+    0.641,
+    0.582,
+    0.356
+   ],
+   "centroid": [
+    -0.057,
+    1.942,
+    -1.363
+   ],
+   "aabbMin": [
+    -0.299,
+    1.774,
+    -1.888
+   ],
+   "aabbMax": [
+    0.092,
+    1.994,
+    -0.835
+   ]
+  },
+  {
+   "id": 14,
+   "name": "oven gloves",
+   "segColor": [
+    60,
+    76,
+    242
+   ],
+   "basis": {
+    "classes": [
+     [
+      "cushion",
+      0.3
+     ]
+    ],
+    "material": "fabric",
+    "color": "teal"
+   },
+   "synonyms": [
+    "oven glove",
+    "oven mitt",
+    "oven mitts",
+    "gloves",
+    "glove",
+    "mitt",
+    "blue gloves"
+   ],
+   "countApp": 7491,
+   "countFull": 31877,
+   "meanRgb": [
+    0.082,
+    0.468,
+    0.557
+   ],
+   "centroid": [
+    1.229,
+    1.794,
+    -0.195
+   ],
+   "aabbMin": [
+    0.694,
+    1.707,
+    -0.62
+   ],
+   "aabbMax": [
+    1.943,
+    1.937,
+    0.328
+   ]
+  },
+  {
+   "id": 15,
+   "name": "rolling pin",
+   "segColor": [
+    129,
+    242,
+    60
+   ],
+   "basis": {
+    "classes": [],
+    "material": "wood",
+    "color": "orange"
+   },
+   "synonyms": [
+    "rolling pins",
+    "pin"
+   ],
+   "countApp": 2314,
+   "countFull": 8342,
+   "meanRgb": [
+    0.675,
+    0.503,
+    0.254
+   ],
+   "centroid": [
+    1.104,
+    1.825,
+    0.488
+   ],
+   "aabbMin": [
+    0.34,
+    1.73,
+    0.224
+   ],
+   "aabbMax": [
+    1.692,
+    1.871,
+    0.842
+   ]
+  },
+  {
+   "id": 16,
+   "name": "bread",
+   "segColor": [
+    242,
+    60,
+    182
+   ],
+   "basis": {
+    "classes": [
+     [
+      "fruit",
+      0.2
+     ]
+    ],
+    "material": null,
+    "color": "brown"
+   },
+   "synonyms": [
+    "loaf",
+    "bread loaf",
+    "bun",
+    "baguette",
+    "pastry"
+   ],
+   "countApp": 3146,
+   "countFull": 23052,
+   "meanRgb": [
+    0.449,
+    0.31,
+    0.116
+   ],
+   "centroid": [
+    -1.117,
+    2.027,
+    -0.679
+   ],
+   "aabbMin": [
+    -1.387,
+    1.842,
+    -1.056
+   ],
+   "aabbMax": [
+    -0.835,
+    2.377,
+    0.842
+   ]
+  },
+  {
+   "id": 17,
+   "name": "pasta",
+   "segColor": [
+    60,
+    235,
+    242
+   ],
+   "basis": {
+    "classes": [],
+    "material": null
+   },
+   "synonyms": [
+    "pasta bag",
+    "macaroni",
+    "noodles"
+   ],
+   "countApp": 0,
+   "countFull": 0
+  },
+  {
+   "id": 18,
+   "name": "onion",
+   "segColor": [
+    242,
+    196,
+    60
+   ],
+   "basis": {
+    "classes": [
+     [
+      "fruit",
+      0.4
+     ]
+    ],
+    "material": null,
+    "color": "brown"
+   },
+   "synonyms": [
+    "onions",
+    "shallot"
+   ],
+   "countApp": 942,
+   "countFull": 3478,
+   "meanRgb": [
+    0.581,
+    0.384,
+    0.164
+   ],
+   "centroid": [
+    1.748,
+    1.919,
+    0.955
+   ],
+   "aabbMin": [
+    1.557,
+    1.775,
+    0.833
+   ],
+   "aabbMax": [
+    2.106,
+    2.002,
+    1.089
+   ]
+  },
+  {
+   "id": 19,
+   "name": "orange",
+   "segColor": [
+    143,
+    60,
+    242
+   ],
+   "basis": {
+    "classes": [
+     [
+      "fruit",
+      1
+     ]
+    ],
+    "material": null,
+    "color": "red"
+   },
+   "synonyms": [
+    "oranges",
+    "citrus",
+    "tangerine",
+    "clementine",
+    "mandarin"
+   ],
+   "countApp": 2015,
+   "countFull": 6304,
+   "meanRgb": [
+    0.726,
+    0.337,
+    0.04
+   ],
+   "centroid": [
+    0.752,
+    1.908,
+    1.031
+   ],
+   "aabbMin": [
+    0.432,
+    1.819,
+    0.574
+   ],
+   "aabbMax": [
+    1.659,
+    2.01,
+    1.406
+   ]
+  },
+  {
+   "id": 20,
+   "name": "candle",
+   "segColor": [
+    60,
+    242,
+    90
+   ],
+   "basis": {
+    "classes": [],
+    "material": null,
+    "color": "gray"
+   },
+   "synonyms": [
+    "candles",
+    "white candle",
+    "wax"
+   ],
+   "countApp": 1958,
+   "countFull": 4946,
+   "meanRgb": [
+    0.669,
+    0.582,
+    0.445
+   ],
+   "centroid": [
+    0.978,
+    1.996,
+    0.825
+   ],
+   "aabbMin": [
+    -2.885,
+    1.805,
+    0.719
+   ],
+   "aabbMax": [
+    1.112,
+    2.152,
+    5.458
+   ]
+  },
+  {
+   "id": 21,
+   "name": "jar",
+   "segColor": [
+    242,
+    60,
+    83
+   ],
+   "basis": {
+    "classes": [
+     [
+      "bottle",
+      0.5
+     ],
+     [
+      "mug",
+      0.3
+     ]
+    ],
+    "material": "glass",
+    "color": "brown"
+   },
+   "synonyms": [
+    "jars",
+    "container",
+    "pot",
+    "glass jar"
+   ],
+   "countApp": 2774,
+   "countFull": 22873,
+   "meanRgb": [
+    0.351,
+    0.326,
+    0.274
+   ],
+   "centroid": [
+    0.331,
+    1.876,
+    1.118
+   ],
+   "aabbMin": [
+    -0.201,
+    1.687,
+    -0.197
+   ],
+   "aabbMax": [
+    1.969,
+    2.645,
+    3.441
+   ]
+  },
+  {
+   "id": 22,
+   "name": "tin can",
+   "segColor": [
+    60,
+    136,
+    242
+   ],
+   "basis": {
+    "classes": [
+     [
+      "bottle",
+      0.3
+     ]
+    ],
+    "material": "metal",
+    "color": "brown"
+   },
+   "synonyms": [
+    "can",
+    "cans",
+    "tin",
+    "tins",
+    "pringles"
+   ],
+   "countApp": 3035,
+   "countFull": 20701,
+   "meanRgb": [
+    0.465,
+    0.3,
+    0.221
+   ],
+   "centroid": [
+    0.767,
+    2.014,
+    0.061
+   ],
+   "aabbMin": [
+    -1.014,
+    1.729,
+    -0.559
+   ],
+   "aabbMax": [
+    2.171,
+    2.179,
+    0.336
+   ]
+  },
+  {
+   "id": 23,
+   "name": "apple",
+   "segColor": [
+    189,
+    242,
+    60
+   ],
+   "basis": {
+    "classes": [
+     [
+      "apple",
+      1
+     ],
+     [
+      "fruit",
+      0.6
+     ]
+    ],
+    "material": null,
+    "color": "brown"
+   },
+   "synonyms": [
+    "apples",
+    "red apple"
+   ],
+   "countApp": 515,
+   "countFull": 853,
+   "meanRgb": [
+    0.473,
+    0.289,
+    0.046
+   ],
+   "centroid": [
+    -0.684,
+    2.016,
+    1.044
+   ],
+   "aabbMin": [
+    -0.919,
+    1.935,
+    0.898
+   ],
+   "aabbMax": [
+    -0.422,
+    2.091,
+    1.369
+   ]
+  }
+ ],
+ "phraseGroups": {
+  "something to bake with": [
+   "baking tray",
+   "rolling pin",
+   "oven gloves",
+   "steel bowl"
+  ],
+  "baking": [
+   "baking tray",
+   "rolling pin",
+   "oven gloves",
+   "steel bowl",
+   "egg carton"
+  ],
+  "food": [
+   "bread",
+   "egg carton",
+   "onion",
+   "orange",
+   "apple",
+   "fruit bowl"
+  ],
+  "fruit": [
+   "orange",
+   "apple",
+   "fruit bowl"
+  ],
+  "vegetables": [
+   "onion"
+  ],
+  "something to eat": [
+   "bread",
+   "egg carton",
+   "onion",
+   "orange",
+   "apple",
+   "fruit bowl"
+  ],
+  "containers": [
+   "jar",
+   "tin can",
+   "water jug",
+   "steel bowl",
+   "fruit bowl"
+  ],
+  "bowls": [
+   "steel bowl",
+   "fruit bowl"
+  ],
+  "kitchenware": [
+   "steel bowl",
+   "baking tray",
+   "cutting board",
+   "rolling pin",
+   "water jug",
+   "oven gloves"
+  ],
+  "greenery": [
+   "potted plant"
+  ],
+  "something green": [
+   "potted plant"
+  ],
+  "something blue": [
+   "oven gloves"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "structure": [
+   "floor",
+   "wall",
+   "window",
+   "cabinet",
+   "countertop"
+  ],
+  "architecture": [
+   "floor",
+   "wall",
+   "window"
+  ]
+ },
+ "structuralLabels": [
+  "other",
+  "floor",
+  "wall",
+  "countertop"
+ ],
+ "notes": [
+  "weak/near-empty labels (hide from chips/legend when countApp<50): pasta",
+  "colorName in basis is the nearest app colour to the mean splat colour",
+  "one instance per label id; relations (on / next to) use the label centroids/aabbs in this file"
+ ]
+}

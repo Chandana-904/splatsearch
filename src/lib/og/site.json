@@ -1,0 +1,6 @@
+{
+  "title": "SplatSearch",
+  "description": "Search objects inside real 3D Gaussian splat scenes with plain language. Type a name, fly to it, and hover to see labels. Add your own scene from a phone video.",
+  "card": "custom",
+  "image": "/og-image.png"
+}

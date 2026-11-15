@@ -1,0 +1,14 @@
+# Splat Search browser engine. Scene files are generated in-app — no dataset root path.
+latent_dim: 48
+studio_latent: 8
+live_latent: 15
+temperature: 0.36
+threshold: 0.45
+overlay: 0.72
+canonical: [object, thing, stuff, texture]
+browser_encoder: open-vocab-basis
+worker_clip: OpenCLIP-ViT-B-16
+# Remote CUDA worker. Empty in this browser build — set a URL in the library
+# (localStorage) or via VITE_WORKER_URL. This host does not run CUDA.
+worker_url: ""
+worker_token: ""

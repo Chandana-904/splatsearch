@@ -1,0 +1,8 @@
+fastapi>=0.115.0
+uvicorn>=0.30.0
+python-multipart>=0.0.9
+pillow>=10.0.0
+numpy>=1.26.0
+# Optional, not required for cpu-points:
+#   torch (CUDA wheel) — health cuda flag and gsplat refine
+#   gsplat — short photometric densify when COLMAP cameras exist

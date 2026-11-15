@@ -1,0 +1,40 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Splat Search",
+      "hasCanvas": true,
+      "bodyTextLen": 2140,
+      "bodyTextHash": "2383eeff25a941917e005bb7d634c08c6d2d974e4374a049d40548de3f90437d",
+      "bodyTextPrefix": "SplatSearch Explore scenes Features How it works FAQ Open App SP",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/lr-prod-smoke.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Splat Search",
+      "hasCanvas": true,
+      "bodyTextLen": 2099,
+      "bodyTextHash": "8aef7395c72cea377640e1944a4c8fee5cbff67a3d37c0e3e30e9d412961d1cb",
+      "bodyTextPrefix": "SplatSearch Open App SPLATSEARCH Search inside 3D scenes with pl",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/lr-prod-smoke-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/lr-prod-smoke.json",
+  "divergesFromBaseline": true,
+  "baselineReasons": [
+    "baseline unreadable: invalid JSON"
+  ]
+}

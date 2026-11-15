@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg: var(--sw-bg);
+  --color-surface: var(--sw-surface);
+  --color-surface-2: var(--sw-surface-2);
+  --color-surface-3: var(--sw-surface-3);
+  --color-fg: var(--sw-fg);
+  --color-muted: var(--sw-muted);
+  --color-lime: var(--sw-accent);
+  --color-lime-ink: var(--sw-accent-ink);
+  --color-border: var(--sw-border);
+  --color-stage: #10141c;
+  --color-sky: #7ec8ff;
+  --color-glow-a: var(--sw-glow-a);
+  --color-glow-b: var(--sw-glow-b);
+  --color-glow-c: var(--sw-glow-c);
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --radius-sm: 0.75rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1rem;
+}
+
+:root {
+  --sw-bg: #f5f7fb;
+  --sw-surface: #ffffff;
+  --sw-surface-2: #f0f3f9;
+  --sw-surface-3: #e7ecf5;
+  --sw-fg: #0b1220;
+  --sw-muted: #5c6b82;
+  --sw-accent: #2f6ff0;
+  --sw-accent-ink: #ffffff;
+  --sw-border: #e3e8f0;
+  --sw-glow-a: #c9f4ff;
+  --sw-glow-b: #e4d9ff;
+  --sw-glow-c: #d4f5e4;
+  color-scheme: light;
+}
+
+:root.dark {
+  --sw-bg: #070d18;
+  --sw-surface: #0b1220;
+  --sw-surface-2: #121a2c;
+  --sw-surface-3: #1a2438;
+  --sw-fg: #e8eef8;
+  --sw-muted: #93a0b8;
+  --sw-accent: #2f6ff0;
+  --sw-accent-ink: #ffffff;
+  --sw-border: #243049;
+  --sw-glow-a: #12324a;
+  --sw-glow-b: #241a40;
+  --sw-glow-c: #10281e;
+  color-scheme: dark;
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  html,
+  body {
+    height: 100%;
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    margin: 0;
+  }
+
+  #root {
+    height: 100%;
+  }
+
+  ::selection {
+    background: var(--sw-accent);
+    color: var(--sw-accent-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--sw-accent);
+    outline-offset: 2px;
+  }
+
+  input,
+  textarea {
+    font-family: inherit;
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* /app viewer only. The marketing page keeps the light theme. */
+.studio {
+  --sw-bg: #050608;
+  --sw-surface: #101216;
+  --sw-surface-2: rgba(255, 255, 255, 0.06);
+  --sw-surface-3: rgba(255, 255, 255, 0.12);
+  --sw-fg: #f4f6f8;
+  --sw-muted: #9aa3af;
+  --sw-accent: #d7f07a;
+  --sw-accent-ink: #14160c;
+  --sw-border: rgba(255, 255, 255, 0.1);
+  color-scheme: dark;
+  background: #050608;
+}
+
+.studio-glass {
+  background: rgba(8, 10, 14, 0.62);
+  -webkit-backdrop-filter: blur(18px) saturate(1.15);
+  backdrop-filter: blur(18px) saturate(1.15);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 18px 48px rgba(0, 0, 0, 0.42),
+    0 0 28px rgba(215, 240, 122, 0.07);
+}

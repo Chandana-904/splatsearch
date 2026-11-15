@@ -1,0 +1,48 @@
+Ask anything — Real photo train in server/cuda-worker (no Publish yet)
+
+Replace the CUDA worker stub clock + placeholder .splat with a real photo→splat path. Keep the existing HTTP contract so src/splat/workerClient.ts does not need a redesign.
+
+## Do not change (unless tiny honesty copy)
+- Endpoint paths and JSON keys: GET /health {ok,cuda,version}; POST /v1/jobs multipart images + name → {jobId}; GET /v1/jobs/{id} {status,stage,progress,error?,artifactUrl?}; GET artifact bytes.
+- Stage names exactly: Upload, COLMAP/SfM, densify, SAM+CLIP, Language splat
+- Auth: optional WORKER_TOKEN as Bearer on every route; CORS allow browser origins (keep * or list preview host)
+- cuda in /health = torch.cuda.is_available() only — never hard-code true
+- Do not Publish
+
+## Implement in server/cuda-worker/
+
+1) Persist uploads
+- On POST /v1/jobs, write each image into WORK_ROOT/{jobId}/images/ (env WORK_ROOT default /tmp/splatsearch-jobs).
+- Start a background worker (thread OK for MVP) instead of the 2.6s clock.
+
+2) Pipeline
+- stage Upload: files on disk
+- stage COLMAP/SfM: run COLMAP feature_extractor + matcher + mapper on that folder. On failure set status=error with a clear error string (e.g. too few registered images).
+- stage densify:
+  - Prefer gsplat/3DGS if CUDA available (short iter budget so jobs finish < ~15 min for ≤24 photos).
+  - Else OR as first slice: convert COLMAP points3D to antimatter15 .splat (xyz, linear scales from NN spacing, rgba, quat wxyz packed as (q*128+128)).
+- stage SAM+CLIP + Language splat: MVP may no-op / mark skipped — browser already runs embedLanguageOnPly on import. Still advance stages so the job sheet completes.
+- On success: status=done, progress=1, artifactUrl="/v1/jobs/{id}/artifact.splat", serve real bytes from disk (Content-Disposition attachment). Delete placeholder_splat usage from the success path.
+
+3) Export format
+- antimatter15 .splat: 32 bytes/Gaussian LE — float32 xyz, float32 scale xyz (linear), uint8 rgba, uint8 quat wxyz as (byte-128)/128 encoding. byteLength % 32 == 0.
+- Optional: also allow .ply artifact URL if easier; client picks parser by extension.
+
+4) Dockerfile / README
+- Document CUDA base image, COLMAP install, torch CUDA, how to set WORKER_TOKEN, WORK_ROOT, port 8091.
+- Note: grok.me preview has no CUDA — worker runs on a machine Chandana controls; HTTPS page needs HTTPS worker (tunnel).
+
+5) Client honesty (small, same PR if easy)
+- In store.ts trainOnWorker: if worker reachable but !workerCuda and trainer requires GPU, set explanation and refuse upload (or allow only if worker version advertises cpu-points mode).
+- Optional banner after load if gaussian count < ~500: “Sparse reconstruction — capture denser overlap or use a full 3DGS worker.”
+
+## Verify
+1. CPU-only host: /health cuda false; Train either errors clearly OR returns COLMAP-points splat from real photos — never the old 128-Gaussian stub.
+2. CUDA host with COLMAP: Train on 8–20 overlapping desk photos → artifact loads in app, count ≫ 128, looks like the scene (not four colored blobs).
+3. Thin capture → status error with readable message in the job sheet.
+4. Typecheck still clean if client touched.
+
+Keep the diff focused on server/cuda-worker/* plus minimal store/UI messaging. No LangSplat/SAM training this pass.
+
+
+Match the soft solid look of procedural example scenes after train; success = trained artifact reads like Desk/Replica softness with real scene structure from photos, gaussian count ≫ 128.

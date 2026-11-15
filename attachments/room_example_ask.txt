@@ -1,0 +1,52 @@
+Add a 4th example scene, "Living Room (semantic)": a real 3DGS room with per-Gaussian semantic labels. Keep every existing feature, example, and the Splatware landing page and /app. Do NOT publish. Preview only. I will review it first.
+
+FILES (attached; put them in public/examples/living-room/)
+- room_app.splat (4.8 MB, 150,000 Gaussians): load this by default
+- room_app.labels.bin (150 KB): 1 byte per Gaussian, same order as the .splat; value = label id
+- room.labels.json (17 KB): label table, basis mapping, synonyms, phrase groups, chips, camera views
+- room_web.splat + room_web.labels.bin (19.8 MB + 620 KB, 620,000 Gaussians): optional "HQ" toggle only, never loaded by default
+- check.png: reference look only, do not ship
+Serve them as static files (fetch("/examples/living-room/...")). Do not base64 them into JS.
+
+FORMAT
+.splat is the antimatter15 layout parseSplat already reads: 32 B per Gaussian: float32 x,y,z | float32 sx,sy,sz (linear) | uint8 r,g,b,a | uint8 qw,qx,qy,qz ((v-128)/128). The scene is already gravity-aligned with +y up and the floor at y=0. No transform needed. File order is importance (coarse to fine).
+
+LOADING (src/splat/scene.ts, io.ts, store.ts)
+1. Add to EXAMPLES: {id:"living-room-semantic", name:"Living Room (semantic)", badge:"Semantic 3DGS", blurb and chips from room.labels.json}. It should show everywhere the other examples show: the landing-page example gallery (as a card with check.png-style thumbnail; a screenshot crop is fine), the /app Library list, the command palette "Load …" entries, and the empty-state "Load example scene" card. Put it first in the landing gallery; keep Replica room as the default first load.
+2. getExample() is synchronous and procedural. Add an async loader for this id (e.g. loadExampleAsync in store.loadExample): fetch the json, .splat and labels.bin, show the existing loading or progress UI, cache the Scene, then call loadScene(). The other examples stay unchanged.
+3. Build the Scene with a new parseSplat option, e.g. parseSplat(buf, name, {maxCount: Infinity, keepScales: true, skipLanguage: true}):
+   - NO 40,000-Gaussian stride for this example. Keep all 150k. Keep the 40k cap for user imports.
+   - NO ensureSolidScales() and NO embedLanguageOnPly(). The scales are already correct.
+   - Keep the scale clamp at 0.5 and covFrom(...) as today.
+   - Set source "example", hasLanguage true, detailT[i]=i/count (coarse to fine for the Studio replay), scanT[i]=(z-zmin)/(zmax-zmin) for the Live replay.
+   - instanceIds[i] = labels.bin[i]. Build one InstanceInfo per label from json.labels: label=name, className=the first basis class (or name if none), and centroid/aabbMin/aabbMax/count from the json.
+   - latents: for each Gaussian, writeLatent() with json.labels[id].basis {classes, color (weight 0.9), material (weight 0.6)}. If classes is empty (speaker, piano, curtain, slippers, picture frame, other), write 0.12 on every non-architecture class. For "other", use [["wall",0.5],["floor",0.5]] so it never lights up.
+   - homeEye/homeTarget = json.home.eye/target. Add json.views as camera bookmarks if bookmarks exist. The "Dollhouse" view has cutY: if there is a clip or section control, hide y>cutY for that view; otherwise skip it.
+
+TEXT QUERY → HIGHLIGHT (src/splat/query.ts executeQuery)
+Add a label path that runs BEFORE parseQuery, only when the scene has a label table (scene.labelTable):
+- Normalise the query (lowercase, trim, drop "the/a/an/show me/find").
+- Split on " or " into clauses. For each clause, resolve it to a set of label ids:
+  - an exact phraseGroups key (e.g. "something to sit on" → sofa, armchair, stool, footstool)
+  - OR a label name or synonym (also with plural "s" stripped)
+  - OR every word resolves to a name or synonym.
+- Relations: if the clause contains "on the / on top of / next to / beside / near the / by the", resolve the subject and the anchor separately, and keep subject labels whose json centroid is within the existing maxDist rules of an anchor label (reuse horiz() and the RELATIONS distances).
+- If every clause resolves: raw[i]=1 for Gaussians whose label is in the set, else 0; norm=raw. Build hits from the matched instances, in the same Hit shape so the hit list, fly-to, isolate, threshold, split, relevancy, and segmentation all work unchanged. explanation = 'Matched labels: sofa, armchair … (N Gaussians)'.
+- If anything doesn't resolve, fall through to the existing latent/basis path unchanged, so colours, materials, AND/NOT and Live CLIP still work.
+- Segmentation render mode should use json segColor per label id for this scene, not SEG[id % 8].
+- Hide labels with count < 50 (lamp, ceiling) from the legend and chips.
+
+PERFORMANCE
+renderer.project() is CPU-side and sorts each frame. 150k must stay interactive. Please:
+- Only re-project and sort when the camera or the query changes (the dirty flag). Otherwise reuse the last buffer.
+- Replace the comparator sort with a 16-bit counting or radix sort on depth (Float32 to Uint16 buckets).
+- If orbiting drops below ~20 fps, draw every 2nd Gaussian while dragging.
+- The HQ toggle (620k) shows a "heavier, desktop GPU" note.
+
+ACCEPTANCE (show me screenshots, preview only)
+1. The landing gallery shows the Living Room card. Clicking it opens /app with the room loaded and recognisable as a living room (sofa, armchair with teddy bear, rug, piano), like check.png top-left.
+2. Searching "sofa" highlights only the sofa. "something to sit on" highlights sofa + armchair + stools. "teddy bear on the chair" highlights only the teddy. "tv or speaker" highlights both. "red mug" still works on the Desk capture example.
+3. Segmentation mode shows the coloured classes (like check.png bottom-left).
+4. Replica room, Desk capture, Orchard table, .ply/.splat import, Studio, Live, CUDA worker settings, camera pitch/yaw/FOV, and the Splatware styling all still work.
+5. No console errors. First load under about 3 s on desktop.
+Do NOT publish or export to GitHub. Reply with screenshots and the list of changed files.
