@@ -2,14 +2,14 @@
 
 SplatSearch lets you search inside semantic 3D Gaussian splat scenes with plain language. Every Gaussian carries an object label (from Grounding-DINO + SAM masks, lifted onto the splats), so typing a name such as "bottle" or "sofa" finds the matching splats in the scene.
 
-**Live demo:** [https://splatsearch.grok.me](https://splatsearch.grok.me)
+**Live demo:** [http://localhost:8080](http://localhost:8080)
 
 ## Features
 
 - **Search by name.** Type an object name and the camera flies to it. Matches keep their real colours; the rest of the scene dims. Labels have synonyms and phrase groups, so queries like "something to sit on" also work.
 - **Hover labels.** Move over the scene and a label appears on the object under the cursor.
 - **Six example scenes.** Living Room, Lego Bulldozer Table, Kitchen Counter, Bonsai Studio, My Desk, and My Table. In the app catalog the first four are titled with “(semantic)”. Each ships a quick first-paint version and a full-detail (HQ) version.
-- **Shareable links.** Open a scene and a query with `/app?example=<slug>&q=<query>`, for example [`/app?example=table&q=earphones`](https://splatsearch.grok.me/app?example=table&q=earphones). Slugs are `living-room`, `lego-kitchen`, `kitchen-counter`, `bonsai-room`, `desk`, and `table`. The **Copy link** button in the app copies one.
+- **Shareable links.** Open a scene and a query with `/app?example=<slug>&q=<query>`, for example [`/app?example=table&q=earphones`](http://localhost:8080/app?example=table&q=earphones). Slugs are `living-room`, `lego-kitchen`, `kitchen-counter`, `bonsai-room`, `desk`, and `table`. The **Copy link** button in the app copies one.
 - **Display modes.** RGB, Depth, Opacity, Heat, Segments, and Split.
 - **Light and dark theme.** A toggle on the landing page and in the app, remembered in the browser.
 - **Add your own scene.** In the app menu, **Add my scene** takes a walkaround video, photos, or a zip of photos and sends it to a Google Colab GPU worker. You can name the objects to label and pick Standard (the default) or High quality. Get the notebook from **Add my scene** (it downloads [`public/SplatSearch_GPU_Worker.ipynb`](public/SplatSearch_GPU_Worker.ipynb)). Added scenes are kept in your browser, and the notebook can also save each finished scene to Google Drive (`MyDrive/SplatSearch scenes`).
